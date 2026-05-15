@@ -12,18 +12,41 @@
     body {
       font-family: 'Nunito', sans-serif;
       min-height: 100vh;
-      background: linear-gradient(135deg, #e8f0fe 0%, #fce4f0 50%, #e8f8f0 100%);
-      color: #2d3748;
+      background: #0f1123;
+      background-image: radial-gradient(ellipse at top left, #1a1f4e 0%, #0f1123 55%, #1a0f2e 100%);
+      color: #e2e8f0;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 40px 20px 60px;
     }
 
+    /* ── STAR FIELD ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 0%, transparent 0%),
+        radial-gradient(1px 1px at 78% 8%,  rgba(255,255,255,.45) 0%, transparent 0%),
+        radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,.35) 0%, transparent 0%),
+        radial-gradient(1px 1px at 8%  82%, rgba(255,255,255,.55) 0%, transparent 0%),
+        radial-gradient(1px 1px at 92% 55%, rgba(255,255,255,.30) 0%, transparent 0%),
+        radial-gradient(1px 1px at 33% 48%, rgba(255,255,255,.45) 0%, transparent 0%),
+        radial-gradient(1px 1px at 62% 88%, rgba(255,255,255,.40) 0%, transparent 0%),
+        radial-gradient(1px 1px at 71% 37%, rgba(255,255,255,.55) 0%, transparent 0%),
+        radial-gradient(1px 1px at 25% 92%, rgba(255,255,255,.35) 0%, transparent 0%),
+        radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,.45) 0%, transparent 0%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* ── HERO ── */
     .hero {
       text-align: center;
       margin-bottom: 52px;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-badge {
@@ -52,7 +75,7 @@
 
     .hero p {
       font-size: 1.1rem;
-      color: #718096;
+      color: #94a3b8;
       max-width: 520px;
       margin: 0 auto;
       line-height: 1.6;
@@ -61,28 +84,32 @@
     /* ── GRID ── */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 28px;
       width: 100%;
-      max-width: 1020px;
+      max-width: 1300px;
+      position: relative;
+      z-index: 1;
     }
 
     /* ── GAME CARD ── */
     .game-card {
-      background: #fff;
+      background: rgba(22, 27, 58, 0.85);
       border-radius: 24px;
-      box-shadow: 0 4px 24px rgba(100, 100, 160, 0.10);
-      border: 1.5px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255,255,255,0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform .2s, box-shadow .2s;
       text-decoration: none;
       color: inherit;
+      backdrop-filter: blur(8px);
     }
     .game-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 16px 48px rgba(100, 100, 160, 0.18);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255,255,255,0.16);
     }
 
     /* ── CARD HEADER BANNER ── */
@@ -104,24 +131,35 @@
     }
 
     .banner-history {
-      background: linear-gradient(135deg, #fce8ea, #f9d0e8);
+      background: linear-gradient(135deg, #3d0d1a, #5c1a30);
     }
     .banner-history::before {
       background-image: radial-gradient(circle, #e94560 1px, transparent 1px);
+      opacity: 0.25;
     }
 
     .banner-math {
-      background: linear-gradient(135deg, #e8f0fe, #d4e5ff);
+      background: linear-gradient(135deg, #0d1f3d, #1a3060);
     }
     .banner-math::before {
       background-image: radial-gradient(circle, #4a90d9 1px, transparent 1px);
+      opacity: 0.25;
     }
 
     .banner-science {
-      background: linear-gradient(135deg, #e6f9ee, #d0f5e8);
+      background: linear-gradient(135deg, #0d2e1a, #1a4a2a);
     }
     .banner-science::before {
       background-image: radial-gradient(circle, #27ae60 1px, transparent 1px);
+      opacity: 0.25;
+    }
+
+    .banner-english {
+      background: linear-gradient(135deg, #2e1e00, #4a3200);
+    }
+    .banner-english::before {
+      background-image: radial-gradient(circle, #f5a623 1px, transparent 1px);
+      opacity: 0.25;
     }
 
     .card-emoji {
@@ -152,18 +190,19 @@
     .subject-history { color: #e94560; }
     .subject-math    { color: #4a90d9; }
     .subject-science { color: #27ae60; }
+    .subject-english { color: #c0640a; }
 
     .card-title {
       font-size: 1.45rem;
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 10px;
-      color: #1a202c;
+      color: #f0f4ff;
     }
 
     .card-desc {
       font-size: 0.92rem;
-      color: #718096;
+      color: #94a3b8;
       line-height: 1.6;
       flex: 1;
       margin-bottom: 22px;
@@ -182,10 +221,11 @@
       padding: 3px 10px;
       border-radius: 20px;
     }
-    .tag-history { background: #fce8ea; color: #c0392b; }
-    .tag-math    { background: #e8f0fe; color: #2471a3; }
-    .tag-science { background: #e6f9ee; color: #1a7a45; }
-    .tag-neutral { background: #f0f4ff; color: #5a6787; }
+    .tag-history { background: rgba(233,69,96,0.18);  color: #ff8099; }
+    .tag-math    { background: rgba(74,144,217,0.18); color: #7eb8f7; }
+    .tag-science { background: rgba(39,174,96,0.18);  color: #5de696; }
+    .tag-english { background: rgba(245,166,35,0.18); color: #ffc55a; }
+    .tag-neutral { background: rgba(255,255,255,0.08); color: #94a3b8; }
 
     /* ── PLAY BUTTON ── */
     .play-btn {
@@ -210,6 +250,7 @@
     .btn-history { background: linear-gradient(135deg, #e94560, #c0392b); }
     .btn-math    { background: linear-gradient(135deg, #4a90d9, #2471a3); }
     .btn-science { background: linear-gradient(135deg, #27ae60, #1a7a45); }
+    .btn-english { background: linear-gradient(135deg, #f5a623, #c0640a); }
 
     .play-arrow {
       font-size: 1.1rem;
@@ -225,11 +266,17 @@
       color: #a0aec0;
       font-weight: 600;
     }
-    footer strong { color: #718096; }
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+    footer strong { color: #64748b; }
 
     /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .games-grid { grid-template-columns: 1fr 1fr; max-width: 720px; }
+    }
     @media (max-width: 820px) {
-      .games-grid { grid-template-columns: 1fr 1fr; }
       .hero h1 { font-size: 2.2rem; }
     }
     @media (max-width: 540px) {
@@ -309,6 +356,27 @@
           <span class="tag tag-neutral">⭐ Quiz</span>
         </div>
         <span class="play-btn btn-science">
+          Play Now <span class="play-arrow">→</span>
+        </span>
+      </div>
+    </a>
+
+    <!-- Sentence Fix It -->
+    <a class="game-card" href="https://djpruitt.github.io/SentenceFixIt/sentence_fixit_game.html" target="_blank" rel="noopener">
+      <div class="card-banner banner-english">
+        <span class="card-emoji">✏️</span>
+      </div>
+      <div class="card-body">
+        <div class="card-subject subject-english">English</div>
+        <div class="card-title">Sentence Fix It</div>
+        <div class="card-desc">Spot the mistakes and fix them! Practice grammar, punctuation, and capitalization by correcting sentences one by one.</div>
+        <div class="card-tags">
+          <span class="tag tag-english">Grammar</span>
+          <span class="tag tag-english">Punctuation</span>
+          <span class="tag tag-neutral">ELA</span>
+          <span class="tag tag-neutral">✍️ Writing</span>
+        </div>
+        <span class="play-btn btn-english">
           Play Now <span class="play-arrow">→</span>
         </span>
       </div>
